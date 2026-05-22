@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>IMC Calculator</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-icon">⚖️</div>
+            <h1 class="header-title">Calculateur IMC</h1>
+            <p class="header-subtitle">Indice de Masse Corporelle</p>
+        </header>
+
+        <!-- Formulaire -->
+        <div class="card form-card">
+            <div class="input-group">
+                <label for="poids">Poids</label>
+                <div class="input-wrapper">
+                    <input type="number" id="poids" placeholder="ex: 70" min="1" max="300">
+                    <span class="unit">kg</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="taille">Taille</label>
+                <div class="input-wrapper">
+                    <input type="number" id="taille" placeholder="ex: 1.75" min="0.5" max="3" step="0.01">
+                    <span class="unit">m</span>
+                </div>
+            </div>
+
+            <button id="btnCalculer" onclick="calculerIMC()">
+                Calculer IMC
+            </button>
+        </div>
+
+        <!-- Résultat -->
+        <div class="card result-card" id="resultCard" style="display:none;">
+            <h2 class="result-title">Votre IMC</h2>
+            <div class="result-value" id="imcValue">--</div>
+            <div class="result-badge" id="imcCategorie">--</div>
+            <p class="result-conseil" id="imcConseil"></p>
+        </div>
+
+        <!-- Tableau de référence -->
+        <div class="card table-card">
+            <h3 class="table-title">📊 Référence IMC</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>IMC</th>
+                        <th>Catégorie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>&lt; 18.5</td><td class="cat-maigre">Insuffisance pondérale</td></tr>
+                    <tr><td>18.5 – 24.9</td><td class="cat-normal">Poids normal ✅</td></tr>
+                    <tr><td>25 – 29.9</td><td class="cat-surpoids">Surpoids</td></tr>
+                    <tr><td>≥ 30</td><td class="cat-obese">Obésité</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bouton Reset -->
+        <button class="btn-reset" onclick="resetIMC()">🔄 Réinitialiser</button>
+
+    </div>
+
+</body>
+</html>
